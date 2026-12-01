@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PediCare | Registro de médico</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#e8f3f7]">
+
+    <div class="min-h-screen grid md:grid-cols-5 gap-6 p-6">
+
+        <!-- Panel izquierdo -->
+        <div class="md:col-span-2 bg-[#26769d] text-white rounded-2xl p-10 flex flex-col justify-center">
+
+            <h2 class="text-2xl font-bold mb-10">
+                + PediCare
+            </h2>
+
+            <p class="text-xs mb-4">
+                CERCA DE TI, DESDE EL PRIMER DÍA
+            </p>
+
+            <h1 class="text-4xl font-bold mb-5">
+                Tu vocación,<br>
+                su mejor cuidado.
+            </h1>
+
+            <p class="mb-8">
+                La salud de los más pequeños, en un solo lugar.
+                Conecta, agenda y acompaña cada etapa.
+            </p>
+
+            <div class="bg-white text-gray-700 rounded-xl p-6">
+
+                <h3 class="font-bold mb-4">
+                    Siempre un paso adelante
+                </h3>
+
+                <p class="text-sm text-gray-500 mb-4">
+                    Un espacio pensado para tu tranquilidad.
+                </p>
+
+                <p>✓ Atención pediátrica especializada</p>
+                <p>✓ Citas sencillas y organizadas</p>
+                <p>✓ Información organizada y protegida</p>
+
+            </div>
+
+            <p class="text-sm mt-10">
+                Cuidamos lo más importante para ti.
+            </p>
+
+            <p class="text-xs mt-3">
+                Atención cercana, familias tranquilas.
+            </p>
+
+        </div>
+
+        <!-- Registro de médico -->
+        <div class="md:col-span-3 flex items-center justify-center">
+
+            <div class="card bg-white shadow-lg rounded-xl w-full max-w-3xl">
+
+                <div class="card-body">
+
+                    <a href="{{ url_for('registro') }}"
+                       class="text-[#26769d] text-sm mb-2">
+                        ← Cambiar tipo de cuenta
+                    </a>
+
+                    <h2 class="text-2xl font-bold">
+                        Súmate a nuestra red médica
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mb-6">
+                        Comparte tu experiencia. Haz la diferencia.
+                    </p>
+
+                    <form action="/medico" method="POST">
+
+                        <div class="grid md:grid-cols-2 gap-4">
+
+                            <!-- Nombre -->
+                            <div>
+                                <label>Nombre completo</label>
+
+                                <input type="text"
+                                       name="nombre"
+                                       placeholder="Dra. Mariana Torres"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <!-- Correo -->
+                            <div>
+                                <label>Correo electrónico</label>
+
+                                <input type="email"
+                                       name="correo"
+                                       placeholder="mariana@ejemplo.com"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div>
+                                <label>Teléfono</label>
+
+                                <input type="tel"
+                                       name="telefono"
+                                       placeholder="55 2345 6789"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <!-- Cédula profesional -->
+                            <div>
+                                <label>Cédula profesional</label>
+
+                                <input type="text"
+                                       name="cedula"
+                                       placeholder="12345678"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <!-- Especialidad -->
+                            <div>
+                                <label>Especialidad</label>
+
+                                <select name="especialidad"
+                                        class="select select-bordered w-full mt-1"
+                                        required>
+
+                                    <option value="">Selecciona</option>
+                                    <option value="Pediatría general">Pediatría general</option>
+                                    <option value="Neonatología">Neonatología</option>
+                                    <option value="Cardiología pediátrica">Cardiología pediátrica</option>
+                                    <option value="Neurología pediátrica">Neurología pediátrica</option>
+                                    <option value="Otra">Otra</option>
+
+                                </select>
+                            </div>
+
+                            <!-- Experiencia -->
+                            <div>
+                                <label>Años de experiencia</label>
+
+                                <select name="experiencia"
+                                        class="select select-bordered w-full mt-1"
+                                        required>
+
+                                    <option value="">Selecciona</option>
+                                    <option value="0-2">0 a 2 años</option>
+                                    <option value="3-5">3 a 5 años</option>
+                                    <option value="6-10">6 a 10 años</option>
+                                    <option value="11-15">11 a 15 años</option>
+                                    <option value="16+">Más de 15 años</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="mt-4">
+
+                            <label>Contraseña</label>
+
+                            <input type="password"
+                                   name="password"
+                                   placeholder="Ingresa tu contraseña"
+                                   class="input input-bordered w-full mt-1"
+                                   minlength="8"
+                                   required>
+
+                        </div>
+
+                        <!-- Aviso de validación -->
+                        <div class="alert bg-yellow-50 text-yellow-800 border-none mt-6">
+
+                            <span>⚠</span>
+
+                            <div>
+                                <h3 class="font-bold text-sm">
+                                    Tu perfil quedará pendiente de validación
+                                </h3>
+
+                                <p class="text-xs mt-2">
+                                    Revisaremos tu cédula y datos profesionales.
+                                    Te avisaremos por correo cuando tu cuenta
+                                    esté habilitada.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Aviso de privacidad -->
+                        <p class="text-xs text-gray-500 mt-5">
+                            Al registrarte aceptas los términos y el aviso de privacidad.
+                        </p>
+
+                        <!-- Botón de registro -->
+                        <button type="submit"
+                                class="btn bg-[#26769d] text-white w-full border-none mt-5">
+
+                            Enviar solicitud de registro
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PediCare | Registro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#e8f3f7]">
+
+    <div class="min-h-screen grid md:grid-cols-2 gap-8 p-6">
+
+        <!-- Panel izquierdo -->
+        <div class="bg-[#26769d] text-white rounded-2xl p-10 flex flex-col justify-center">
+
+            <h2 class="text-2xl font-bold mb-10">
+                + PediCare
+            </h2>
+
+            <h1 class="text-4xl font-bold mb-5">
+                Cada familia,<br>
+                un cuidado único.
+            </h1>
+
+            <p class="mb-8">
+                La salud de los más pequeños, en un solo lugar.
+                Conecta, agenda y acompaña cada etapa.
+            </p>
+
+            <div class="bg-white text-gray-700 rounded-xl p-6">
+
+                <h3 class="font-bold mb-4">
+                    Siempre un paso adelante
+                </h3>
+
+                <p>✓ Atención pediátrica especializada</p>
+                <p>✓ Citas sencillas y organizadas</p>
+                <p>✓ Información organizada y protegida</p>
+
+            </div>
+
+            <p class="text-sm mt-10">
+                © 2026 PediCare
+            </p>
+
+        </div>
+
+        <!-- Selección de cuenta -->
+        <div class="flex items-center justify-center">
+
+            <div class="card bg-white rounded-xl shadow-lg w-full max-w-xl">
+
+                <div class="card-body">
+
+                    <p class="text-xs text-[#26769d] font-bold">
+                        EMPIEZA A CUIDAR CON PEDICARE
+                    </p>
+
+                    <h2 class="text-2xl font-bold">
+                        ¿Cómo quieres registrarte?
+                    </h2>
+
+                    <p class="text-gray-500 mb-4">
+                        Elige el perfil que mejor se adapte a ti.
+                    </p>
+
+                    <!-- Paciente -->
+                    <a href="{{ url_for('paciente') }}"
+                       class="border rounded-xl p-4 flex items-center gap-4 hover:bg-[#e8f3f7]">
+
+                        <div class="bg-[#e8f3f7] rounded-lg p-4 text-[#26769d]">
+                            ♡
+                        </div>
+
+                        <div class="flex-1">
+                            <h3 class="font-bold">Paciente / Tutor</h3>
+
+                            <p class="text-sm text-gray-500">
+                                Gestiona la salud de tus pequeños.
+                            </p>
+                        </div>
+
+                        <span class="text-[#26769d]">→</span>
+
+                    </a>
+
+                    <!-- Médico -->
+                    <a href="{{ url_for('medico') }}"
+                       class="border rounded-xl p-4 flex items-center gap-4 hover:bg-[#e8f3f7]">
+
+                        <div class="bg-[#e8f3f7] rounded-lg p-4 text-[#26769d]">
+                            ✚
+                        </div>
+
+                        <div class="flex-1">
+                            <h3 class="font-bold">Médico</h3>
+
+                            <p class="text-sm text-gray-500">
+                                Acompaña a tus pacientes en cada etapa.
+                            </p>
+                        </div>
+
+                        <span class="text-[#26769d]">→</span>
+
+                    </a>
+                    <!-- Administrador -->
+                    <a href="{{ url_for('admin') }}"
+                       class="border rounded-xl p-4 flex items-center gap-4 hover:bg-[#e8f3f7]">
+
+                        <div class="bg-[#e8f3f7] rounded-lg p-4 text-[#26769d]">
+                            ⚙
+                        </div>
+
+                        <div class="flex-1">
+                            <h3 class="font-bold">Administrador</h3>
+
+                            <p class="text-sm text-gray-500">
+                                Organiza la atención de tu centro médico.
+                            </p>
+                        </div>
+
+                        <span class="text-[#26769d]">→</span>
+
+                    </a>
+
+                    <p class="text-center text-sm mt-6">
+                        ¿Ya tienes una cuenta?
+
+                        <a href="{{ url_for('login') }}"
+                           class="link text-[#26769d] font-bold">
+                            Inicia sesión
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

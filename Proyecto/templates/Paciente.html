@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PediCare | Registro de paciente</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#e8f3f7]">
+
+    <div class="min-h-screen grid md:grid-cols-5 gap-6 p-6">
+
+        <!-- Panel izquierdo -->
+        <div class="md:col-span-2 bg-[#26769d] text-white rounded-2xl p-10 flex flex-col justify-center">
+
+            <h2 class="text-2xl font-bold mb-10">
+                + PediCare
+            </h2>
+
+            <p class="text-xs mb-4">
+                CERCA DE TI DESDE EL PRIMER DÍA
+            </p>
+
+            <h1 class="text-4xl font-bold mb-5">
+                Su bienestar<br>
+                empieza contigo.
+            </h1>
+
+            <p class="mb-8">
+                La salud de los más pequeños, en un solo lugar.
+                Conecta, agenda y acompaña cada etapa.
+            </p>
+
+            <div class="bg-white text-gray-700 rounded-xl p-6">
+
+                <h3 class="font-bold mb-4">
+                    Siempre un paso adelante
+                </h3>
+
+                <p class="text-sm text-gray-500 mb-4">
+                    Un espacio pensado para tu tranquilidad.
+                </p>
+
+                <p>✓ Atención pediátrica especializada</p>
+                <p>✓ Citas sencillas y organizadas</p>
+                <p>✓ Información organizada y protegida</p>
+
+            </div>
+
+            <p class="text-sm mt-10">
+                Cuidamos lo más importante para ti.
+            </p>
+
+            <p class="text-xs mt-3">
+                Atención cercana, familias tranquilas.
+            </p>
+
+        </div>
+
+        <!-- Registro de paciente -->
+        <div class="md:col-span-3 flex items-center justify-center">
+
+            <div class="card bg-white shadow-lg rounded-xl w-full max-w-3xl">
+
+                <div class="card-body">
+
+                    <a href="{{ url_for('registro') }}"
+                       class="text-[#26769d] text-sm mb-2">
+                        ← Cambiar tipo de cuenta
+                    </a>
+
+                    <h2 class="text-2xl font-bold">
+                        Crea tu cuenta familiar
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mb-4">
+                        Tú cuidas de ellos. Nosotros te acompañamos.
+                    </p>
+
+                    <form action="/paciente" method="POST">
+
+                        <!-- Datos del tutor -->
+                        <h3 class="text-[#26769d] font-bold mb-4">
+                            01 &nbsp; Datos del tutor
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+
+                            <div>
+                                <label>Nombre completo</label>
+
+                                <input type="text"
+                                       name="nombre_tutor"
+                                       placeholder="Ana Martínez López"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label>Parentesco</label>
+
+                                <select name="parentesco"
+                                        class="select select-bordered w-full mt-1"
+                                        required>
+
+                                    <option value="">Selecciona</option>
+                                    <option value="Madre">Madre</option>
+                                    <option value="Padre">Padre</option>
+                                    <option value="Tutor">Tutor</option>
+                                    <option value="Otro">Otro</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>Teléfono</label>
+
+                                <input type="tel"
+                                       name="telefono"
+                                       placeholder="55 1234 5678"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label>Correo electrónico</label>
+
+                                <input type="email"
+                                       name="correo"
+                                       placeholder="ana@ejemplo.com"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label>Contraseña</label>
+
+                                <input type="password"
+                                       name="password"
+                                       placeholder="Contraseña"
+                                       class="input input-bordered w-full mt-1"
+                                       minlength="8"
+                                       required>
+                            </div>
+
+                            <div class="flex items-center">
+                                <p class="text-xs text-gray-500">
+                                    Usa al menos 8 caracteres.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Datos del niño -->
+                        <h3 class="text-[#26769d] font-bold mt-6 mb-4">
+                            02 &nbsp; Datos del niño
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+
+                            <div>
+                                <label>Nombre completo</label>
+
+                                <input type="text"
+                                       name="nombre_nino"
+                                       placeholder="Sofía García Martínez"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label>Fecha de nacimiento</label>
+
+                                <input type="date"
+                                       name="fecha_nacimiento"
+                                       class="input input-bordered w-full mt-1"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label>Sexo</label>
+
+                                <select name="sexo"
+                                        class="select select-bordered w-full mt-1"
+                                        required>
+
+                                    <option value="">Selecciona</option>
+                                    <option value="Femenino">Femenino</option>
+                                    <option value="Masculino">Masculino</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label>CURP (opcional)</label>
+
+                                <input type="text"
+                                       name="curp"
+                                       placeholder="Ingresa la CURP"
+                                       maxlength="18"
+                                       class="input input-bordered w-full mt-1">
+                            </div>
+
+                        </div>
+
+                        <!-- Términos y condiciones -->
+                        <label class="flex items-center gap-3 mt-6">
+
+                            <input type="checkbox"
+                                   name="terminos"
+                                   class="checkbox checkbox-sm"
+                                   required>
+
+                            <span class="text-xs">
+                                Acepto los términos y condiciones
+                                y el aviso de privacidad.
+                            </span>
+
+                        </label>
+
+                        <!-- Botón de registro -->
+                        <button type="submit"
+                                class="btn bg-[#26769d] text-white w-full border-none mt-6">
+
+                            Crear cuenta familiar
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</body>
+</html>
