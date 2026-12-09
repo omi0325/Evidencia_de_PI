@@ -94,7 +94,7 @@
                                 <label>Nombre completo</label>
 
                                 <input type="text"
-                                       name="nombre_tutor"
+                                       name="nombre_tutor" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+" title="Solo letras y espacios"
                                        placeholder="Ana Martínez López"
                                        class="input input-bordered w-full mt-1"
                                        required>
@@ -120,7 +120,7 @@
                                 <label>Teléfono</label>
 
                                 <input type="tel"
-                                       name="telefono"
+                                       name="telefono" pattern="[0-9 ]{10,15}" title="Solo números y espacios"
                                        placeholder="55 1234 5678"
                                        class="input input-bordered w-full mt-1"
                                        required>
@@ -166,7 +166,7 @@
                                 <label>Nombre completo</label>
 
                                 <input type="text"
-                                       name="nombre_nino"
+                                       name="nombre_nino" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+" title="Solo letras y espacios"
                                        placeholder="Sofía García Martínez"
                                        class="input input-bordered w-full mt-1"
                                        required>
@@ -201,7 +201,7 @@
                                 <input type="text"
                                        name="curp"
                                        placeholder="Ingresa la CURP"
-                                       maxlength="18"
+                                       maxlength="18" pattern="[A-Za-z0-9]{18}"
                                        class="input input-bordered w-full mt-1">
                             </div>
 

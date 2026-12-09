@@ -13,7 +13,6 @@
 <body class="bg-[#e8f3f7]">
 
     <div class="min-h-screen grid md:grid-cols-5 gap-6 p-6">
-
         <!-- Panel izquierdo -->
         <div class="md:col-span-2 bg-[#26769d] text-white rounded-2xl p-10 flex flex-col justify-center">
 
@@ -90,7 +89,7 @@
                                 <label>Nombre completo</label>
 
                                 <input type="text"
-                                       name="nombre"
+                                       name="nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+" title="Solo letras y espacios"
                                        placeholder="Dra. Mariana Torres"
                                        class="input input-bordered w-full mt-1"
                                        required>
@@ -112,7 +111,7 @@
                                 <label>Teléfono</label>
 
                                 <input type="tel"
-                                       name="telefono"
+                                       name="telefono" pattern="[0-9 ]{10,15}" title="Solo números y espacios"
                                        placeholder="55 2345 6789"
                                        class="input input-bordered w-full mt-1"
                                        required>
@@ -123,7 +122,7 @@
                                 <label>Cédula profesional</label>
 
                                 <input type="text"
-                                       name="cedula"
+                                       name="cedula" pattern="[0-9]{6,12}"
                                        placeholder="12345678"
                                        class="input input-bordered w-full mt-1"
                                        required>
