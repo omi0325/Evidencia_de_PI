@@ -5,6 +5,7 @@ from datetime import date
 import os
 import re
 import secrets
+#base de datos arreglada
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("PEDICARE_SECRET") or secrets.token_hex(32)
