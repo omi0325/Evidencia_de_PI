@@ -81,7 +81,8 @@
                         Tú cuidas de ellos. Nosotros te acompañamos.
                     </p>
 
-                    <form action="/paciente" method="POST">
+                    {% for mensaje in get_flashed_messages() %}<div class="alert bg-blue-50 text-slate-800 mb-3">{{ mensaje }}</div>{% endfor %}
+<form action="/paciente" method="POST">
 
                         <!-- Datos del tutor -->
                         <h3 class="text-[#26769d] font-bold mb-4">

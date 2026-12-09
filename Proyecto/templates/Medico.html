@@ -80,7 +80,8 @@
                         Comparte tu experiencia. Haz la diferencia.
                     </p>
 
-                    <form action="/medico" method="POST">
+                    {% for mensaje in get_flashed_messages() %}<div class="alert bg-blue-50 text-slate-800 mb-3">{{ mensaje }}</div>{% endfor %}
+<form action="/medico" method="POST">
 
                         <div class="grid md:grid-cols-2 gap-4">
 
