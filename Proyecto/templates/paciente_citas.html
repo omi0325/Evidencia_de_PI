@@ -2,5 +2,53 @@
 {% block titulo %}Mis citas{% endblock %}
 {% block subtitulo %}Consulta el historial y próximas citas.{% endblock %}
 {% block contenido %}
-<div class="grid md:grid-cols-3 gap-4"><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Próximas</h2><div class="text-2xl font-bold text-[#26769d]">2</div><p class="text-xs text-gray-500">Citas programadas</p></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pendientes</h2><div class="text-2xl font-bold text-[#26769d]">1</div><p class="text-xs text-gray-500">Por confirmar</p></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Completadas</h2><div class="text-2xl font-bold text-[#26769d]">1</div><p class="text-xs text-gray-500">Historial</p></div></section></div><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Todas tus citas</h2><a class="btn btn-sm btn-ghost text-[#26769d]" href="{{ url_for('paciente_agendar') }}">Nueva cita</a><div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Médico</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr><td>12 nov</td><td>10:00</td><td>Sofía García Martínez</td><td>Dra. Mariana Torres</td><td>Consulta de control</td><td><span class="badge badge-sm badge-success badge-outline">Confirmada</span></td><td><button class="btn btn-xs btn-ghost text-[#26769d]" onclick="cita0.showModal()">Ver detalles</button></td></tr><tr><td>18 nov</td><td>11:30</td><td>Mateo García Martínez</td><td>Dr. Carlos Ruiz</td><td>Pediatría general</td><td><span class="badge badge-sm badge-warning badge-outline">Pendiente</span></td><td><button class="btn btn-xs btn-ghost text-[#26769d]" onclick="cita1.showModal()">Ver detalles</button></td></tr><tr><td>06 nov</td><td>09:00</td><td>Sofía García Martínez</td><td>Dra. Mariana Torres</td><td>Consulta de control</td><td><span class="badge badge-sm badge-success badge-outline">Completada</span></td><td><button class="btn btn-xs btn-ghost text-[#26769d]" onclick="cita2.showModal()">Ver detalles</button></td></tr><tr><td>28 oct</td><td>12:00</td><td>Mateo García Martínez</td><td>Dr. Carlos Ruiz</td><td>Revisión general</td><td><span class="badge badge-sm badge-error badge-outline">Cancelada</span></td><td><button class="btn btn-xs btn-ghost text-[#26769d]" onclick="cita3.showModal()">Ver detalles</button></td></tr></tbody></table></div><dialog id="cita0" class="modal"><div class="modal-box"><h3 class="font-bold text-lg">Detalles de tu cita</h3><p class="text-[#26769d]">12 nov · 10:00</p><div class="space-y-3 my-5"><div class="flex justify-between gap-4"><span class="text-gray-500">Paciente</span><b>Sofía García Martínez</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Médico</span><b>Dra. Mariana Torres</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Motivo</span><b>Consulta de control</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Estado</span><b>Confirmada</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Lugar</span><b>Centro PediCare · Consultorio 04</b></div></div><form method="dialog"><button class="btn btn-sm bg-[#26769d] text-white border-none" type=submit>Cerrar ventana</button></form></div></dialog><dialog id="cita1" class="modal"><div class="modal-box"><h3 class="font-bold text-lg">Detalles de tu cita</h3><p class="text-[#26769d]">18 nov · 11:30</p><div class="space-y-3 my-5"><div class="flex justify-between gap-4"><span class="text-gray-500">Paciente</span><b>Mateo García Martínez</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Médico</span><b>Dr. Carlos Ruiz</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Motivo</span><b>Pediatría general</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Estado</span><b>Pendiente</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Lugar</span><b>Centro PediCare · Consultorio 04</b></div></div><form method="dialog"><button class="btn btn-sm bg-[#26769d] text-white border-none" type=submit>Cerrar ventana</button></form></div></dialog><dialog id="cita2" class="modal"><div class="modal-box"><h3 class="font-bold text-lg">Detalles de tu cita</h3><p class="text-[#26769d]">06 nov · 09:00</p><div class="space-y-3 my-5"><div class="flex justify-between gap-4"><span class="text-gray-500">Paciente</span><b>Sofía García Martínez</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Médico</span><b>Dra. Mariana Torres</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Motivo</span><b>Consulta de control</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Estado</span><b>Completada</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Lugar</span><b>Centro PediCare · Consultorio 04</b></div></div><form method="dialog"><button class="btn btn-sm bg-[#26769d] text-white border-none" type=submit>Cerrar ventana</button></form></div></dialog><dialog id="cita3" class="modal"><div class="modal-box"><h3 class="font-bold text-lg">Detalles de tu cita</h3><p class="text-[#26769d]">28 oct · 12:00</p><div class="space-y-3 my-5"><div class="flex justify-between gap-4"><span class="text-gray-500">Paciente</span><b>Mateo García Martínez</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Médico</span><b>Dr. Carlos Ruiz</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Motivo</span><b>Revisión general</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Estado</span><b>Cancelada</b></div><div class="flex justify-between gap-4"><span class="text-gray-500">Lugar</span><b>Centro PediCare · Consultorio 04</b></div></div><form method="dialog"><button class="btn btn-sm bg-[#26769d] text-white border-none" type=submit>Cerrar ventana</button></form></div></dialog></div></section>
+<div class="grid md:grid-cols-3 gap-4">
+    <section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Total</h2><div class="text-2xl font-bold text-[#26769d]">{{ citas|length }}</div><p class="text-xs text-gray-500">Citas registradas</p></div></section>
+    <section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pendientes</h2><div class="text-2xl font-bold text-[#26769d]">{{ citas|selectattr('6', 'equalto', 'Pendiente')|list|length }}</div><p class="text-xs text-gray-500">Por confirmar</p></div></section>
+    <section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Completadas</h2><div class="text-2xl font-bold text-[#26769d]">{{ citas|selectattr('6', 'equalto', 'Completada')|list|length }}</div><p class="text-xs text-gray-500">Historial</p></div></section>
+</div>
+<section class="card bg-white shadow-sm rounded-xl">
+    <div class="card-body p-5 gap-3">
+        <div class="flex justify-between items-center">
+            <h2 class="font-bold text-base">Todas tus citas</h2>
+            <a class="btn btn-sm bg-[#26769d] text-white border-none" href="{{ url_for('paciente_agendar') }}">Nueva cita</a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="table table-sm">
+                <thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Médico</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody>
+                    {% for c in citas %}
+                    <tr>
+                        <td>{{ c[1] }}</td>
+                        <td>{{ c[2] }}</td>
+                        <td>{{ c[3] }}</td>
+                        <td>{{ c[4] }}</td>
+                        <td>{{ c[5] }}</td>
+                        <td><span class="badge badge-sm badge-outline">{{ c[6] }}</span></td>
+                        <td><button class="btn btn-xs btn-ghost text-[#26769d]" onclick="cita{{ c[0] }}.showModal()">Ver detalles</button></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7" class="text-center text-gray-500 py-4">Aún no tienes citas registradas.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% for c in citas %}
+        <dialog id="cita{{ c[0] }}" class="modal">
+            <div class="modal-box">
+                <h3 class="font-bold text-lg">Detalles de tu cita</h3>
+                <p class="text-[#26769d]">{{ c[1] }} · {{ c[2] }}</p>
+                <div class="space-y-3 my-5">
+                    <div class="flex justify-between gap-4"><span class="text-gray-500">Paciente</span><b>{{ c[3] }}</b></div>
+                    <div class="flex justify-between gap-4"><span class="text-gray-500">Médico</span><b>{{ c[4] }}</b></div>
+                    <div class="flex justify-between gap-4"><span class="text-gray-500">Motivo</span><b>{{ c[5] }}</b></div>
+                    <div class="flex justify-between gap-4"><span class="text-gray-500">Estado</span><b>{{ c[6] }}</b></div>
+                    <div class="flex justify-between gap-4"><span class="text-gray-500">Lugar</span><b>{{ c[7] }}</b></div>
+                </div>
+                <form method="dialog"><button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Cerrar ventana</button></form>
+            </div>
+        </dialog>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}

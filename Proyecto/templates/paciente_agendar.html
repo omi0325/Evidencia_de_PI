@@ -2,5 +2,53 @@
 {% block titulo %}Agendar cita{% endblock %}
 {% block subtitulo %}Selecciona los datos de tu próxima consulta.{% endblock %}
 {% block contenido %}
-<div class="grid md:grid-cols-2 gap-4"><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">01 · Detalles de la consulta</h2><form class="space-y-4" onsubmit="event.preventDefault(); alert('Demostración: cita no guardada')"><div class="grid md:grid-cols-2 gap-4"><label class="form-control"><span class="label-text mb-1">Paciente</span><select class="select select-bordered select-sm w-full"><option>Sofía García Martínez</option><option>Mateo García Martínez</option></select></label><label class="form-control"><span class="label-text mb-1">Especialidad</span><select class="select select-bordered select-sm w-full"><option>Pediatría general</option><option>Neonatología</option></select></label><label class="form-control"><span class="label-text mb-1">Médico</span><select class="select select-bordered select-sm w-full"><option>Dra. Mariana Torres</option><option>Dr. Carlos Ruiz</option></select></label></div><h3 class="font-bold">02 · Fecha y horario</h3><div class="grid md:grid-cols-2 gap-4"><label class="form-control"><span class="label-text mb-1">Fecha</span><input class="input input-bordered input-sm w-full" type="date" name="fecha" placeholder="" required></label><label class="form-control"><span class="label-text mb-1">Horario</span><select class="select select-bordered select-sm w-full"><option>09:00</option><option>10:00</option><option>11:30</option><option>12:00</option></select></label></div><button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Confirmar cita</button></form></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Resumen de tu cita</h2><p>Paciente y médico: según selección.</p><p>Centro PediCare</p><div class="alert bg-[#e8f3f7] text-[#26769d] text-sm"><i class="bi bi-shield-check"></i>Selecciona fecha y horario. La cita no se guardará en esta versión.</div></div></section></div>
+<div class="grid md:grid-cols-2 gap-4">
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">01 · Detalles de la consulta</h2>
+            <form method="POST" action="{{ url_for('paciente_agendar') }}" class="space-y-4">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <label class="form-control">
+                        <span class="label-text mb-1">Paciente</span>
+                        <select name="id_paciente" class="select select-bordered select-sm w-full" required>
+                            {% for n in ninos %}<option value="{{ n[0] }}">{{ n[1] }}</option>{% endfor %}
+                        </select>
+                    </label>
+                    <label class="form-control">
+                        <span class="label-text mb-1">Médico</span>
+                        <select name="id_medico" class="select select-bordered select-sm w-full" required>
+                            {% for m in medicos %}<option value="{{ m[0] }}">{{ m[1] }} ({{ m[2] }})</option>{% endfor %}
+                        </select>
+                    </label>
+                </div>
+                <label class="form-control">
+                    <span class="label-text mb-1">Motivo de consulta</span>
+                    <input class="input input-bordered input-sm w-full" type="text" name="motivo" value="Consulta de control" required>
+                </label>
+                <h3 class="font-bold">02 · Fecha y horario</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <label class="form-control"><span class="label-text mb-1">Fecha</span><input class="input input-bordered input-sm w-full" type="date" name="fecha" required></label>
+                    <label class="form-control">
+                        <span class="label-text mb-1">Horario</span>
+                        <select name="hora" class="select select-bordered select-sm w-full">
+                            <option>09:00</option>
+                            <option>10:00</option>
+                            <option>11:30</option>
+                            <option>12:00</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Confirmar cita</button>
+            </form>
+        </div>
+    </section>
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">Resumen de tu cita</h2>
+            <p>Selecciona al paciente, el especialista activo, la fecha y el horario deseado.</p>
+            <p>Centro PediCare</p>
+            <div class="alert bg-[#e8f3f7] text-[#26769d] text-sm"><i class="bi bi-shield-check"></i>Tu cita quedará registrada en estado pendiente hasta su confirmación.</div>
+        </div>
+    </section>
+</div>
 {% endblock %}

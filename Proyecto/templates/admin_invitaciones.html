@@ -2,5 +2,38 @@
 {% block titulo %}Invitaciones{% endblock %}
 {% block subtitulo %}Gestiona las invitaciones de acceso al centro.{% endblock %}
 {% block contenido %}
-<div class="grid md:grid-cols-2 gap-4"><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Generar invitación</h2><form class="space-y-4" onsubmit="event.preventDefault(); alert('Demostración: invitación no enviada')"><label class="form-control"><span class="label-text mb-1">Correo electrónico</span><input class="input input-bordered input-sm w-full" type="email" name="correo" placeholder="" required></label><label class="form-control"><span class="label-text mb-1">Tipo de cuenta</span><select class="select select-bordered select-sm w-full"><option>Administrador</option><option>Médico</option></select></label><label class="form-control"><span class="label-text mb-1">Vigencia</span><select class="select select-bordered select-sm w-full"><option>24 horas</option><option>7 días</option><option>30 días</option></select></label><button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Generar invitación</button></form><div class="alert bg-[#e8f3f7] text-[#26769d] text-sm"><i class="bi bi-shield-check"></i>Los códigos reales se generarán al conectar el sistema.</div></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Invitaciones activas</h2><div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>Código</th><th>Rol</th><th>Estado</th></tr></thead><tbody><tr><td>PEDI-001</td><td>Médico</td><td><span class="badge badge-sm badge-success badge-outline">Activo</span></td></tr><tr><td>PEDI-002</td><td>Administrador</td><td><span class="badge badge-sm badge-warning badge-outline">Pendiente</span></td></tr><tr><td>PEDI-003</td><td>Médico</td><td><span class="badge badge-sm badge-success badge-outline">Activo</span></td></tr></tbody></table></div></div></section></div>
+<div class="grid md:grid-cols-2 gap-4">
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">Generar invitación</h2>
+            <form method="POST" action="{{ url_for('admin_invitaciones') }}" class="space-y-4">
+                <label class="form-control"><span class="label-text mb-1">Correo electrónico</span><input class="input input-bordered input-sm w-full" type="email" name="correo" required></label>
+                <label class="form-control"><span class="label-text mb-1">Tipo de cuenta</span><select name="tipo" class="select select-bordered select-sm w-full"><option>Administrador</option><option>Médico</option></select></label>
+                <label class="form-control"><span class="label-text mb-1">Vigencia</span><select name="vigencia" class="select select-bordered select-sm w-full"><option>24 horas</option><option>7 días</option><option>30 días</option></select></label>
+                <button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Generar invitación</button>
+            </form>
+        </div>
+    </section>
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">Invitaciones generadas</h2>
+            <div class="overflow-x-auto">
+                <table class="table table-sm">
+                    <thead><tr><th>Código</th><th>Rol</th><th>Estado</th></tr></thead>
+                    <tbody>
+                        {% for inv in invitaciones %}
+                        <tr>
+                            <td><b>{{ inv[0] }}</b></td>
+                            <td>{{ inv[1]|capitalize }}</td>
+                            <td><span class="badge badge-sm badge-outline {% if inv[2] == 'Activo' %}badge-success{% elif inv[2] == 'Pendiente' %}badge-warning{% else %}badge-ghost{% endif %}">{{ inv[2] }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center text-gray-500 py-4">Sin invitaciones registradas.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}

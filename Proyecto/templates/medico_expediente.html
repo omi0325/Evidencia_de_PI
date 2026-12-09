@@ -2,5 +2,44 @@
 {% block titulo %}Expediente del paciente{% endblock %}
 {% block subtitulo %}Registra la información de la consulta.{% endblock %}
 {% block contenido %}
-<div class="grid md:grid-cols-2 gap-4"><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Sofía García Martínez</h2><p>6 años · Femenino</p><p>Fecha de nacimiento: 12/05/2020</p><div class="alert bg-[#e8f3f7] text-[#26769d] text-sm"><i class="bi bi-shield-check"></i>Expediente de demostración.</div></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Consulta de control</h2><form class="space-y-4" onsubmit="event.preventDefault(); alert('Demostración: consulta no guardada')"><div class="grid md:grid-cols-2 gap-4"><label class="form-control"><span class="label-text mb-1">Peso (kg)</span><input class="input input-bordered input-sm w-full" type="number" name="peso" placeholder="" min="0" step="0.1"></label><label class="form-control"><span class="label-text mb-1">Talla (cm)</span><input class="input input-bordered input-sm w-full" type="number" name="talla" placeholder="" min="0" step="0.1"></label><label class="form-control"><span class="label-text mb-1">Temperatura (°C)</span><input class="input input-bordered input-sm w-full" type="number" name="temperatura" placeholder="" step="0.1"></label><label class="form-control"><span class="label-text mb-1">Frecuencia cardiaca</span><input class="input input-bordered input-sm w-full" type="number" name="frecuencia" placeholder="" min="0"></label></div><label>Motivo de consulta<textarea class="textarea textarea-bordered w-full" required></textarea></label><label>Diagnóstico e indicaciones<textarea class="textarea textarea-bordered w-full" required></textarea></label><button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Finalizar consulta</button></form></div></section></div>
+<div class="grid md:grid-cols-2 gap-4">
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            {% if paciente %}
+                <h2 class="font-bold text-base">{{ paciente[1] }}</h2>
+                <p>{{ paciente[3] }} · {{ paciente[4] }}</p>
+                <p>Fecha de nacimiento: {{ paciente[2] }}</p>
+            {% else %}
+                <h2 class="font-bold text-base">Sin paciente seleccionado</h2>
+            {% endif %}
+            <div class="divider my-1">Historial previo</div>
+            {% for h in historial %}
+                <div class="border rounded-lg p-3 text-xs space-y-1">
+                    <p class="font-bold text-[#26769d]">{{ h[0] }}</p>
+                    <p>Peso: {{ h[1] or '-' }} kg · Talla: {{ h[2] or '-' }} cm · Temp: {{ h[3] or '-' }} °C · FC: {{ h[4] or '-' }}</p>
+                    <p><b>Motivo:</b> {{ h[5] }}</p>
+                    <p><b>Diagnóstico:</b> {{ h[6] }}</p>
+                </div>
+            {% else %}
+                <p class="text-xs text-gray-500">No hay consultas previas registradas.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">Nueva nota de consulta</h2>
+            <form method="POST" class="space-y-4">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <label class="form-control"><span class="label-text mb-1">Peso (kg)</span><input class="input input-bordered input-sm w-full" type="number" name="peso" min="0" step="0.1"></label>
+                    <label class="form-control"><span class="label-text mb-1">Talla (cm)</span><input class="input input-bordered input-sm w-full" type="number" name="talla" min="0" step="0.1"></label>
+                    <label class="form-control"><span class="label-text mb-1">Temperatura (°C)</span><input class="input input-bordered input-sm w-full" type="number" name="temperatura" step="0.1"></label>
+                    <label class="form-control"><span class="label-text mb-1">Frecuencia cardiaca</span><input class="input input-bordered input-sm w-full" type="number" name="frecuencia" min="0"></label>
+                </div>
+                <label class="block">Motivo de consulta<textarea name="motivo" class="textarea textarea-bordered w-full mt-1" required></textarea></label>
+                <label class="block">Diagnóstico e indicaciones<textarea name="diagnostico" class="textarea textarea-bordered w-full mt-1" required></textarea></label>
+                <button class="btn btn-sm bg-[#26769d] text-white border-none" type="submit">Finalizar consulta</button>
+            </form>
+        </div>
+    </section>
+</div>
 {% endblock %}

@@ -2,5 +2,27 @@
 {% block titulo %}Mis pacientes{% endblock %}
 {% block subtitulo %}Consulta los pacientes a tu cargo.{% endblock %}
 {% block contenido %}
-<section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pacientes a mi cargo</h2><div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>Paciente</th><th>Nacimiento</th><th>Edad</th><th>Sexo</th><th>Acciones</th></tr></thead><tbody><tr><td>Sofía García Martínez</td><td>12/05/2020</td><td>6 años</td><td>Femenino</td><td><a class="btn btn-sm btn-ghost text-[#26769d]" href="{{ url_for('medico_expediente') }}">Ver expediente</a></td></tr><tr><td>Mateo García Martínez</td><td>18/08/2022</td><td>4 años</td><td>Masculino</td><td><a class="btn btn-sm btn-ghost text-[#26769d]" href="{{ url_for('medico_expediente') }}">Ver expediente</a></td></tr></tbody></table></div></div></section><div class="alert bg-[#e8f3f7] text-[#26769d] text-sm"><i class="bi bi-shield-check"></i>Información clínica de ejemplo, no corresponde a expedientes reales.</div>
+<section class="card bg-white shadow-sm rounded-xl">
+    <div class="card-body p-5 gap-3">
+        <h2 class="font-bold text-base">Pacientes registrados</h2>
+        <div class="overflow-x-auto">
+            <table class="table table-sm">
+                <thead><tr><th>Paciente</th><th>Nacimiento</th><th>Edad</th><th>Sexo</th><th>Acciones</th></tr></thead>
+                <tbody>
+                    {% for p in pacientes %}
+                    <tr>
+                        <td>{{ p[1] }}</td>
+                        <td>{{ p[2] }}</td>
+                        <td>{{ p[3] }}</td>
+                        <td>{{ p[4] }}</td>
+                        <td><a class="btn btn-sm btn-ghost text-[#26769d]" href="{{ url_for('medico_expediente', id_paciente=p[0]) }}">Ver expediente</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-center text-gray-500 py-4">No hay pacientes activos.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
 {% endblock %}

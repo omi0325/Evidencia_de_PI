@@ -2,5 +2,48 @@
 {% block titulo %}Inicio{% endblock %}
 {% block subtitulo %}Tu espacio para brindar una mejor atención.{% endblock %}
 {% block contenido %}
-<div class="bg-[#26769d] text-white rounded-xl p-6 flex flex-wrap justify-between items-center gap-4"><div><h2 class="text-xl font-bold">Buen día, Dra. Torres.</h2><p class="mt-2">Aquí tienes un resumen de tu actividad.</p></div><a class="btn btn-sm bg-white text-[#26769d]" href="{{ url_for('medico_agenda') }}">Ver mi agenda</a></div><div class="grid md:grid-cols-3 gap-4"><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Citas de hoy</h2><div class="text-2xl font-bold text-[#26769d]">06</div><p class="text-xs text-gray-500">Programadas</p></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pacientes</h2><div class="text-2xl font-bold text-[#26769d]">48</div><p class="text-xs text-gray-500">En seguimiento</p></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pendientes</h2><div class="text-2xl font-bold text-[#26769d]">02</div><p class="text-xs text-gray-500">Por atender</p></div></section></div><div class="grid md:grid-cols-2 gap-4"><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Agenda de hoy</h2><div class="overflow-x-auto"><table class="table table-sm"><thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Médico</th><th>Motivo</th><th>Estado</th></tr></thead><tbody><tr><td>12 nov</td><td>10:00</td><td>Sofía García Martínez</td><td>Dra. Mariana Torres</td><td>Consulta de control</td><td><span class="badge badge-sm badge-success badge-outline">Confirmada</span></td></tr><tr><td>18 nov</td><td>11:30</td><td>Mateo García Martínez</td><td>Dr. Carlos Ruiz</td><td>Pediatría general</td><td><span class="badge badge-sm badge-warning badge-outline">Pendiente</span></td></tr><tr><td>06 nov</td><td>09:00</td><td>Sofía García Martínez</td><td>Dra. Mariana Torres</td><td>Consulta de control</td><td><span class="badge badge-sm badge-success badge-outline">Completada</span></td></tr><tr><td>28 oct</td><td>12:00</td><td>Mateo García Martínez</td><td>Dr. Carlos Ruiz</td><td>Revisión general</td><td><span class="badge badge-sm badge-error badge-outline">Cancelada</span></td></tr></tbody></table></div></div></section><section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Prioridades por atender</h2><p>✓ Revisar expedientes.</p><p>✓ Confirmar próximas consultas.</p></div></section></div>
+<div class="bg-[#26769d] text-white rounded-xl p-6 flex flex-wrap justify-between items-center gap-4">
+    <div>
+        <h2 class="text-xl font-bold">Buen día, {{ persona }}.</h2>
+        <p class="mt-2">Aquí tienes un resumen de tu actividad.</p>
+    </div>
+    <a class="btn btn-sm bg-white text-[#26769d]" href="{{ url_for('medico_agenda') }}">Ver mi agenda</a>
+</div>
+<div class="grid md:grid-cols-3 gap-4">
+    <section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Citas asignadas</h2><div class="text-2xl font-bold text-[#26769d]">{{ citas|length }}</div><p class="text-xs text-gray-500">Programadas</p></div></section>
+    <section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pacientes</h2><div class="text-2xl font-bold text-[#26769d]">{{ total_pacientes }}</div><p class="text-xs text-gray-500">En seguimiento</p></div></section>
+    <section class="card bg-white shadow-sm rounded-xl"><div class="card-body p-5 gap-3"><h2 class="font-bold text-base">Pendientes</h2><div class="text-2xl font-bold text-[#26769d]">{{ citas|selectattr('6', 'equalto', 'Pendiente')|list|length }}</div><p class="text-xs text-gray-500">Por atender</p></div></section>
+</div>
+<div class="grid md:grid-cols-2 gap-4">
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">Próximas citas</h2>
+            <div class="overflow-x-auto">
+                <table class="table table-sm">
+                    <thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Motivo</th><th>Estado</th></tr></thead>
+                    <tbody>
+                        {% for c in citas[:5] %}
+                        <tr>
+                            <td>{{ c[1] }}</td>
+                            <td>{{ c[2] }}</td>
+                            <td>{{ c[3] }}</td>
+                            <td>{{ c[5] }}</td>
+                            <td><span class="badge badge-sm badge-outline">{{ c[6] }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center text-gray-500 py-4">No tienes citas programadas.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <section class="card bg-white shadow-sm rounded-xl">
+        <div class="card-body p-5 gap-3">
+            <h2 class="font-bold text-base">Prioridades por atender</h2>
+            <p>✓ Revisar expedientes.</p>
+            <p>✓ Confirmar próximas consultas.</p>
+        </div>
+    </section>
+</div>
 {% endblock %}
