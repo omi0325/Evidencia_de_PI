@@ -1,0 +1,32 @@
+{% extends "PanelBase.html" %}
+{% block titulo %}Mis pacientes{% endblock %}
+{% block subtitulo %}Consulta la información de los pacientes registrados.{% endblock %}
+{% block contenido %}
+<div class="flex justify-end">
+    <button class="btn bg-[#26769d] text-white" onclick="nuevo_paciente.showModal()">+ Agregar paciente</button>
+</div>
+<dialog id="nuevo_paciente" class="modal">
+    <div class="modal-box">
+        <h2 class="text-xl font-bold mb-4">Agregar paciente</h2>
+        <form action="{{ url_for('agregar_paciente') }}" method="POST" class="space-y-3">
+            <label class="form-control">Nombre completo
+                <input name="nombre" class="input input-bordered" required maxlength="150" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+( +[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)+" title="Escribe al menos dos palabras, solo letras y espacios">
+            </label>
+            <label class="form-control">Fecha de nacimiento
+                <input type="date" name="fecha_nacimiento" max="{{ hoy }}" class="input input-bordered" required>
+            </label>
+            <label class="form-control">Sexo
+                <select name="sexo" class="select select-bordered" required><option value="">Selecciona</option><option>Femenino</option><option>Masculino</option></select>
+            </label>
+            <label class="form-control">Parentesco
+                <select name="parentesco" class="select select-bordered" required><option value="">Selecciona</option><option>Madre</option><option>Padre</option><option>Tutor</option><option>Otro</option></select>
+            </label>
+            <label class="form-control">CURP (opcional)
+                <input name="curp" class="input input-bordered" maxlength="18" pattern="[A-Za-z0-9]{18}">
+            </label>
+            <button type="submit" class="btn bg-[#26769d] text-white w-full">Guardar paciente</button>
+        </form>
+        <form method="dialog" class="mt-2"><button class="btn w-full">Cerrar</button></form>
+    </div>
+</dialog>
+<div class="grid md:grid-cols-3 gap-4"><section class="card bg-white shadow-sm"><div class="card-body"><h2>Registrados</h2><b class="text-2xl text-[#26769d]">{{ pacientes|length }}</b></div></section><section class="card bg-white shadow-sm"><div class="card-body"><h2>Nuevos este mes</h2><b class="text-2xl text-[#26769d]">{{ nuevos }}</b></div></section></div><section class="card bg-white shadow-sm"><div class="card-body"><h2 class="font-bold text-base">Niños registrados</h2><div class="overflow-x-auto"><table class="table"><thead><tr><th>Paciente</th><th>Nacimiento</th><th>Edad</th><th>Sexo</th></tr></thead><tbody>{% for x in pacientes %}<tr><td>{{ x.nombre }}</td><td>{{ x.fecha_nacimiento }}</td><td>{{ x.edad }}</td><td>{{ x.sexo }}</td></tr>{% else %}<tr><td colspan="9">No hay registros.</td></tr>{% endfor %}</tbody></table></div></div></section><div class="grid lg:grid-cols-[2fr_1fr] gap-4"><section class="card bg-white shadow-sm"><div class="card-body p-6 gap-4"><h2 class="font-bold text-base">Su historia de salud, en un solo lugar</h2>Consulta los datos registrados y mantén la información actualizada.</div></section><section class="card bg-white shadow-sm"><div class="card-body p-6 gap-4"><h2 class="font-bold text-base">Su privacidad importa</h2><i class="bi bi-shield-check text-[#26769d]"></i> Protege los datos personales de los pacientes.</div></section></div>{% endblock %}
